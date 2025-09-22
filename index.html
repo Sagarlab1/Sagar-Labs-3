@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sagar Labs - Innovación Exponencial • Potencial Ilimitado. Donde las ideas revolucionarias se convierten en realidades exponenciales a través de investigación de vanguardia y innovación transformadora.">
+    <meta name="keywords" content="innovación exponencial, investigación IA, tecnología disruptiva, laboratorios del futuro, crecimiento exponencial, investigación de vanguardia, innovación transformadora">
+    <meta name="author" content="Sagar Labs">
+    <title>Sagar Labs - Innovación Exponencial • Potencial Ilimitado</title>
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Sagar Labs - Innovación Exponencial">
+    <meta property="og:description" content="Donde las ideas revolucionarias se convierten en realidades exponenciales. Únete al futuro de la innovación.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sagarlabs.com">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Chart.js for exponential chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./styles.css">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'mono': ['Space Mono', 'monospace'],
+                    },
+                    colors: {
+                        'neon-cyan': '#00FFFF',
+                        'neon-green': '#39FF14',
+                        'dark-bg': '#0A0A0A',
+                        'dark-secondary': '#1A1A1A',
+                        'dark-card': '#2A2A2A',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'typing': 'typing 3.5s steps(40, end)',
+                        'blink': 'blink-caret .75s step-end infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            'from': { boxShadow: '0 0 20px #00FFFF' },
+                            'to': { boxShadow: '0 0 30px #00FFFF, 0 0 40px #00FFFF' },
+                        },
+                        typing: {
+                            'from': { width: '0' },
+                            'to': { width: '100%' },
+                        },
+                        'blink-caret': {
+                            'from, to': { borderColor: 'transparent' },
+                            '50%': { borderColor: '#00FFFF' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-dark-bg text-white font-inter overflow-x-hidden">
+    <!-- Particles Background -->
+    <div id="particles-js" class="fixed inset-0 z-0"></div>
+    
+    <!-- Scroll Progress -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-neon-cyan to-neon-green w-0 z-50 transition-all duration-300"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-40 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-gradient-to-r from-neon-cyan to-neon-green rounded-lg flex items-center justify-center">
+                        <span class="text-dark-bg font-bold text-sm">SL</span>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight">Sagar Labs</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-300 hover:text-neon-cyan transition-colors duration-300">Inicio</a>
+                    <a href="#research" class="nav-link text-gray-300 hover:text-neon-cyan transition-colors duration-300">Investigación</a>
+                    <a href="#impact" class="nav-link text-gray-300 hover:text-neon-cyan transition-colors duration-300">Impacto</a>
+                    <a href="#labs" class="nav-link text-gray-300 hover:text-neon-cyan transition-colors duration-300">Laboratorios</a>
+                    <a href="#contact" class="nav-link text-gray-300 hover:text-neon-cyan transition-colors duration-300">Contacto</a>
+                </div>
+                
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <button class="bg-gradient-to-r from-neon-cyan to-neon-green text-dark-bg px-6 py-2 rounded-full font-semibold hover:scale-105 transition-transform duration-300 glow-button">
+                        Únete a Labs
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-white" id="mobile-menu-btn">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden fixed inset-0 bg-dark-bg bg-opacity-95 transform translate-x-full transition-transform duration-300 z-50" id="mobile-menu">
+            <div class="flex flex-col items-center justify-center h-full space-y-8">
+                <button class="absolute top-6 right-6 text-white" id="mobile-menu-close">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+                <a href="#home" class="text-2xl text-gray-300 hover:text-neon-cyan transition-colors duration-300 mobile-nav-link">Inicio</a>
+                <a href="#research" class="text-2xl text-gray-300 hover:text-neon-cyan transition-colors duration-300 mobile-nav-link">Investigación</a>
+                <a href="#impact" class="text-2xl text-gray-300 hover:text-neon-cyan transition-colors duration-300 mobile-nav-link">Impacto</a>
+                <a href="#labs" class="text-2xl text-gray-300 hover:text-neon-cyan transition-colors duration-300 mobile-nav-link">Laboratorios</a>
+                <a href="#contact" class="text-2xl text-gray-300 hover:text-neon-cyan transition-colors duration-300 mobile-nav-link">Contacto</a>
+                <button class="bg-gradient-to-r from-neon-cyan to-neon-green text-dark-bg px-8 py-3 rounded-full font-semibold text-lg">
+                    Únete a Labs
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative z-10 px-6">
+        <div class="text-center max-w-6xl mx-auto">
+            <div class="mb-8">
+                <h1 class="text-6xl md:text-8xl font-black mb-6 bg-gradient-to-r from-white via-neon-cyan to-neon-green bg-clip-text text-transparent leading-tight">
+                    SAGAR LABS
+                </h1>
+                <div class="text-xl md:text-2xl text-gray-300 mb-8 h-8">
+                    <span id="rotating-text" class="font-mono"></span>
+                    <span class="animate-blink">|</span>
+                </div>
+            </div>
+            
+            <p class="text-lg md:text-xl text-gray-400 mb-12 max-w-4xl mx-auto leading-relaxed">
+                Donde las ideas revolucionarias se convierten en realidades exponenciales. No solo predecimos el futuro, lo construimos a través de investigación revolucionaria, pensamiento exponencial e innovación transformadora.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <button class="bg-gradient-to-r from-neon-cyan to-neon-green text-dark-bg px-8 py-4 rounded-full font-semibold text-lg hover:scale-105 transition-transform duration-300 glow-button">
+                    Explora la Investigación
+                </button>
+                <button class="border-2 border-neon-cyan text-neon-cyan px-8 py-4 rounded-full font-semibold text-lg hover:bg-neon-cyan hover:text-dark-bg transition-all duration-300">
+                    Únete a la Innovación
+                </button>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <i data-lucide="chevron-down" class="w-8 h-8 text-neon-cyan"></i>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h2 class="text-4xl md:text-6xl font-black mb-6">
+                        EL FUTURO ES
+                        <span class="bg-gradient-to-r from-neon-cyan to-neon-green bg-clip-text text-transparent">
+                            EXPONENCIAL
+                        </span>
+                    </h2>
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        En Sagar Labs, entendemos que vivimos en una era de cambio exponencial, donde las tecnologías emergentes no solo transforman industrias, sino que redefinen completamente la experiencia humana. Nuestro laboratorio de innovación se dedica a identificar, desarrollar y escalar soluciones que no siguen un crecimiento lineal, sino que abrazan la naturaleza exponencial del progreso tecnológico.
+                    </p>
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        Fundado sobre los principios de investigación rigurosa y experimentación audaz, Sagar Labs opera en la intersección de la ciencia, la tecnología y la creatividad humana. Nuestro enfoque multidisciplinario nos permite abordar desafíos complejos desde múltiples perspectivas.
+                    </p>
+                </div>
+                
+                <div class="relative">
+                    <!-- Exponential Growth Visualization -->
+                    <div class="bg-dark-secondary rounded-2xl p-8 border border-gray-800">
+                        <canvas id="exponential-chart" width="400" height="300" class="w-full"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Statistics -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16">
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-black text-neon-cyan mb-2" data-counter="1000">0</div>
+                    <div class="text-sm text-gray-400 font-mono">Proyectos</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-black text-neon-green mb-2" data-counter="50">0</div>
+                    <div class="text-sm text-gray-400 font-mono">Innovaciones</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-black text-white mb-2">∞</div>
+                    <div class="text-sm text-gray-400 font-mono">Posibilidades</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-black text-neon-cyan mb-2" data-counter="25">0</div>
+                    <div class="text-sm text-gray-400 font-mono">Países</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Research Pillars Section -->
+    <section id="research" class="py-20 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-black mb-6">
+                    PILARES DE
+                    <span class="bg-gradient-to-r from-neon-cyan to-neon-green bg-clip-text text-transparent">
+                        INVESTIGACIÓN
+                    </span>
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Seis áreas fundamentales que impulsan la innovación exponencial
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Creativity Lab -->
+                <div class="research-card bg-dark-secondary border border-gray-800 rounded-2xl p-8 hover:border-neon-cyan transition-all duration-300 group cursor-pointer" data-chatbot="creativity">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="lightbulb" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 group-hover:text-neon-cyan transition-colors duration-300">Creatividad Exponencial</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Liberando el potencial creativo humano a través de ideación aumentada por IA, principios de diseño biomimético y metodologías de polinización cruzada.
+                    </p>
+                    <div class="flex items-center text-neon-cyan font-semibold group-hover:translate-x-2 transition-transform duration-300">
+                        Explorar <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                    </div>
+                </div>
+                
+                <!-- AI Generative -->
+                <div class="research-card bg-dark-secondary border border-gray-800 rounded-2xl p-8 hover:border-neon-cyan transition-all duration-300 group cursor-pointer" data-chatbot="ai-generative">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="cpu" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 group-hover:text-neon-cyan transition-colors duration-300">Inteligencia Generativa</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Desarrollando sistemas de IA de próxima generación que crean formas completamente nuevas de conocimiento, arte y soluciones previamente inimaginables.
+                    </p>
+                    <div class="flex items-center text-neon-cyan font-semibold group-hover:translate-x-2 transition-transform duration-300">
+                        Explorar <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                    </div>
+                </div>
+                
+                <!-- Critical Thinking -->
+                <div class="research-card bg-dark-secondary border border-gray-800 rounded-2xl p-8 hover:border-neon-cyan transition-all duration-300 group cursor-pointer" data-chatbot="critical-thinking">
+                    <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="brain" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 group-hover:text-neon-cyan transition-colors duration-300">Razonamiento Exponencial</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Construyendo marcos que amplifican las capacidades de pensamiento crítico humano, permitiendo una mejor toma de decisiones en entornos complejos.
+                    </p>
+                    <div class="flex items-center text-neon-cyan font-semibold group-hover:translate-x-2 transition-transform duration-300">
+                        Explorar <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                    </div>
+                </div>
+                
+                <!-- Entrepreneurship -->
+                <div class="research-card bg-dark-secondary border border-gray-800 rounded-2xl p-8 hover:border-neon-cyan transition-all duration-300 group cursor-pointer" data-chatbot="entrepreneurship">
+                    <div class="w-16 h-16 bg-gradient-to-r from-orange-500 to-red-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="rocket" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 group-hover:text-neon-cyan transition-colors duration-300">Emprendimiento Exponencial</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Incubando empresas que aprovechan tecnologías exponenciales para crear un impacto positivo masivo y modelos de negocio sostenibles.
+                    </p>
+                    <div class="flex items-center text-neon-cyan font-semibold group-hover:translate-x-2 transition-transform duration-300">
+                        Explorar <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                    </div>
+                </div>
+                
+                <!-- Blockchain -->
+                <div class="research-card bg-dark-secondary border border-gray-800 rounded-2xl p-8 hover:border-neon-cyan transition-all duration-300 group cursor-pointer" data-chatbot="blockchain">
+                    <div class="w-16 h-16 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="link" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 group-hover:text-neon-cyan transition-colors duration-300">Futuro Descentralizado</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Diseñando la próxima generación de sistemas descentralizados que permiten confianza, transparencia e intercambio de valor a escalas sin precedentes.
+                    </p>
+                    <div class="flex items-center text-neon-cyan font-semibold group-hover:translate-x-2 transition-transform duration-300">
+                        Explorar <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                    </div>
+                </div>
+                
+                <!-- Support Ecosystem -->
+                <div class="research-card bg-dark-secondary border border-gray-800 rounded-2xl p-8 hover:border-neon-cyan transition-all duration-300 group cursor-pointer" data-chatbot="support">
+                    <div class="w-16 h-16 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="users" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 group-hover:text-neon-cyan transition-colors duration-300">Inteligencia Colaborativa</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Creando sistemas de apoyo que amplifican la inteligencia colectiva y permiten el intercambio de conocimientos sin interrupciones a través de redes globales.
+                    </p>
+                    <div class="flex items-center text-neon-cyan font-semibold group-hover:translate-x-2 transition-transform duration-300">
+                        Explorar <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Impact Section -->
+    <section id="impact" class="py-20 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-black mb-6">
+                    IMPACTO
+                    <span class="bg-gradient-to-r from-neon-cyan to-neon-green bg-clip-text text-transparent">
+                        EXPONENCIAL
+                    </span>
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Midiendo la transformación a través del tiempo y la escala
+                </p>
+            </div>
+            
+            <!-- Timeline -->
+            <div class="relative mb-16">
+                <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-neon-cyan to-neon-green"></div>
+                
+                <div class="space-y-16">
+                    <!-- 2020 -->
+                    <div class="flex items-center">
+                        <div class="w-1/2 pr-8 text-right">
+                            <h3 class="text-2xl font-bold text-neon-cyan mb-2">2020 - Fundación</h3>
+                            <p class="text-gray-400">Establecimiento del marco de investigación central y formación de un equipo interdisciplinario de más de 50 investigadores</p>
+                        </div>
+                        <div class="w-8 h-8 bg-neon-cyan rounded-full flex items-center justify-center relative z-10">
+                            <div class="w-4 h-4 bg-dark-bg rounded-full"></div>
+                        </div>
+                        <div class="w-1/2 pl-8"></div>
+                    </div>
+                    
+                    <!-- 2022 -->
+                    <div class="flex items-center">
+                        <div class="w-1/2 pr-8"></div>
+                        <div class="w-8 h-8 bg-neon-green rounded-full flex items-center justify-center relative z-10">
+                            <div class="w-4 h-4 bg-dark-bg rounded-full"></div>
+                        </div>
+                        <div class="w-1/2 pl-8">
+                            <h3 class="text-2xl font-bold text-neon-green mb-2">2022 - Aceleración</h3>
+                            <p class="text-gray-400">Despliegue de más de 100 proyectos piloto en 15 países y logro de avances en IA generativa</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 2024 -->
+                    <div class="flex items-center">
+                        <div class="w-1/2 pr-8 text-right">
+                            <h3 class="text-2xl font-bold text-neon-cyan mb-2">2024 - Escalado</h3>
+                            <p class="text-gray-400">Alcanzados más de 1 millón de usuarios en plataformas de investigación y generado más de $50 millones en impacto económico</p>
+                        </div>
+                        <div class="w-8 h-8 bg-neon-cyan rounded-full flex items-center justify-center relative z-10">
+                            <div class="w-4 h-4 bg-dark-bg rounded-full"></div>
+                        </div>
+                        <div class="w-1/2 pl-8"></div>
+                    </div>
+                    
+                    <!-- 2025 -->
+                    <div class="flex items-center">
+                        <div class="w-1/2 pr-8"></div>
+                        <div class="w-8 h-8 bg-neon-green rounded-full flex items-center justify-center relative z-10">
+                            <div class="w-4 h-4 bg-dark-bg rounded-full"></div>
+                        </div>
+                        <div class="w-1/2 pl-8">
+                            <h3 class="text-2xl font-bold text-neon-green mb-2">2025 - Transformación</h3>
+                            <p class="text-gray-400">Lanzamiento de iniciativas de impacto exponencial y logro de operaciones con carbono negativo</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Future -->
+                    <div class="flex items-center">
+                        <div class="w-1/2 pr-8 text-right">
+                            <h3 class="text-2xl font-bold text-white mb-2">Futuro - Visión</h3>
+                            <p class="text-gray-400">Capacitar a más de mil millones de personas para participar en la economía de la innovación y resolver los mayores desafíos de la humanidad</p>
+                        </div>
+                        <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center relative z-10">
+                            <div class="w-4 h-4 bg-dark-bg rounded-full"></div>
+                        </div>
+                        <div class="w-1/2 pl-8"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Real-time Metrics -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16">
+                <div class="bg-dark-secondary border border-gray-800 rounded-2xl p-6 text-center">
+                    <div class="text-3xl font-black text-neon-cyan mb-2" data-counter="1247">0</div>
+                    <div class="text-sm text-gray-400 font-mono">Proyectos Lanzados</div>
+                </div>
+                <div class="bg-dark-secondary border border-gray-800 rounded-2xl p-6 text-center">
+                    <div class="text-3xl font-black text-neon-green mb-2" data-counter="2300000">0</div>
+                    <div class="text-sm text-gray-400 font-mono">Vidas Impactadas</div>
+                </div>
+                <div class="bg-dark-secondary border border-gray-800 rounded-2xl p-6 text-center">
+                    <div class="text-3xl font-black text-white mb-2" data-counter="156">0</div>
+                    <div class="text-sm text-gray-400 font-mono">Innovaciones Creadas</div>
+                </div>
+                <div class="bg-dark-secondary border border-gray-800 rounded-2xl p-6 text-center">
+                    <div class="text-3xl font-black text-neon-cyan mb-2" data-counter="47">0</div>
+                    <div class="text-sm text-gray-400 font-mono">Alcance Global</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Labs Blueprint Section -->
+    <section id="labs" class="py-20 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-black mb-6">
+                    EL BLUEPRINT DE
+                    <span class="bg-gradient-to-r from-neon-cyan to-neon-green bg-clip-text text-transparent">
+                        SAGAR LABS
+                    </span>
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Nuestro enfoque sistemático para la innovación exponencial
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="bg-dark-secondary border border-gray-800 rounded-2xl p-8">
+                        <h3 class="text-2xl font-bold mb-4 text-neon-cyan">Motor Central</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            En el corazón de Sagar Labs opera nuestro motor de innovación, un sistema integrado que combina investigación fundamental, prototipado rápido y escalado exponencial.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-dark-secondary border border-gray-800 rounded-2xl p-8">
+                        <h3 class="text-2xl font-bold mb-4 text-neon-green">Fase de Investigación</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Exploración profunda utilizando metodologías avanzadas que combinan análisis cuantitativo, exploración cualitativa y experimentación práctica.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-dark-secondary border border-gray-800 rounded-2xl p-8">
+                        <h3 class="text-2xl font-bold mb-4 text-white">Fase de Innovación</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Síntesis creativa donde los insights de investigación se combinan con la creatividad humana y las capacidades de IA para generar soluciones revolucionarias.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <!-- Interactive Diagram -->
+                    <div class="bg-dark-secondary border border-gray-800 rounded-2xl p-8">
+                        <svg viewBox="0 0 400 400" class="w-full h-auto">
+                            <!-- Core Engine -->
+                            <circle cx="200" cy="200" r="60" fill="none" stroke="#00FFFF" stroke-width="2" class="animate-pulse"/>
+                            <text x="200" y="205" text-anchor="middle" fill="#00FFFF" class="text-sm font-bold">MOTOR CENTRAL</text>
+                            
+                            <!-- Research -->
+                            <circle cx="120" cy="120" r="40" fill="none" stroke="#39FF14" stroke-width="2"/>
+                            <text x="120" y="125" text-anchor="middle" fill="#39FF14" class="text-xs">Investigación</text>
+                            
+                            <!-- Innovation -->
+                            <circle cx="280" cy="120" r="40" fill="none" stroke="#39FF14" stroke-width="2"/>
+                            <text x="280" y="125" text-anchor="middle" fill="#39FF14" class="text-xs">Innovación</text>
+                            
+                            <!-- Implementation -->
+                            <circle cx="200" cy="320" r="40" fill="none" stroke="#39FF14" stroke-width="2"/>
+                            <text x="200" y="325" text-anchor="middle" fill="#39FF14" class="text-xs">Implementación</text>
+                            
+                            <!-- Connecting Lines -->
+                            <line x1="200" y1="140" x2="200" y2="260" stroke="#00FFFF" stroke-width="1" opacity="0.6"/>
+                            <line x1="160" y1="160" x2="240" y2="240" stroke="#00FFFF" stroke-width="1" opacity="0.6"/>
+                            <line x1="240" y1="160" x2="160" y2="240" stroke="#00FFFF" stroke-width="1" opacity="0.6"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Advanced Features -->
+            <div class="mt-16 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-dark-secondary border border-gray-800 rounded-2xl p-6">
+                    <h4 class="text-lg font-bold mb-3 text-neon-cyan">Rutas de Investigación Hiper-Personalizadas</h4>
+                    <p class="text-gray-400 text-sm">Rutas de investigación impulsadas por IA que se adaptan a intereses y experiencia individuales</p>
+                </div>
+                <div class="bg-dark-secondary border border-gray-800 rounded-2xl p-6">
+                    <h4 class="text-lg font-bold mb-3 text-neon-green">Simulaciones de Escenarios</h4>
+                    <p class="text-gray-400 text-sm">Modelado avanzado de escenarios futuros para probar innovaciones</p>
+                </div>
+                <div class="bg-dark-secondary border border-gray-800 rounded-2xl p-6">
+                    <h4 class="text-lg font-bold mb-3 text-white">Red de Laboratorios Creativos</h4>
+                    <p class="text-gray-400 text-sm">Laboratorios globales conectados para colaboración en tiempo real</p>
+                </div>
+                <div class="bg-dark-secondary border border-gray-800 rounded-2xl p-6">
+                    <h4 class="text-lg font-bold mb-3 text-neon-cyan">Marco de Innovación Ética</h4>
+                    <p class="text-gray-400 text-sm">Análisis ético riguroso para todos los proyectos de investigación</p>
+                </div>
+                <div class="bg-dark-secondary border border-gray-800 rounded-2xl p-6">
+                    <h4 class="text-lg font-bold mb-3 text-neon-green">Entrenamiento de Agilidad Cognitiva</h4>
+                    <p class="text-gray-400 text-sm">Ejercicios para mejorar las capacidades de aprendizaje y adaptación</p>
+                </div>
+                <div class="bg-dark-secondary border border-gray-800 rounded-2xl p-6">
+                    <h4 class="text-lg font-bold mb-3 text-white">Escalado Exponencial</h4>
+                    <p class="text-gray-400 text-sm">Marcos para el crecimiento viral y los efectos de red</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-black mb-6">
+                    ÚNETE A LA REVOLUCIÓN
+                    <span class="bg-gradient-to-r from-neon-cyan to-neon-green bg-clip-text text-transparent">
+                        EXPONENCIAL
+                    </span>
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    ¿Listo para ser parte de la próxima ola de innovación exponencial?
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="bg-dark-secondary border border-gray-800 rounded-2xl p-8">
+                    <form action="https://formspree.io/f/xpwzgqvn" method="POST" id="contact-form" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-300 mb-2">Nombre</label>
+                            <input type="text" name="name" required class="w-full bg-dark-bg border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-neon-cyan focus:outline-none transition-colors duration-300" placeholder="Tu nombre">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-300 mb-2">Correo Electrónico</label>
+                            <input type="email" name="email" required class="w-full bg-dark-bg border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-neon-cyan focus:outline-none transition-colors duration-300" placeholder="tu@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-300 mb-2">Área de Interés</label>
+                            <select name="interest" class="w-full bg-dark-bg border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-neon-cyan focus:outline-none transition-colors duration-300">
+                                <option value="researcher">Investigador Asociado</option>
+                                <option value="innovation">Socio de Innovación</option>
+                                <option value="entrepreneur">Colaborador de Emprendimiento</option>
+                                <option value="general">Consulta General</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-300 mb-2">Mensaje</label>
+                            <textarea name="message" rows="4" required class="w-full bg-dark-bg border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-neon-cyan focus:outline-none transition-colors duration-300" placeholder="Cuéntanos tus ideas..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-neon-cyan to-neon-green text-dark-bg py-3 rounded-lg font-semibold hover:scale-105 transition-transform duration-300">
+                            Únete a Labs
+                        </button>
+                    </form>
+                    
+                    <!-- Success Message -->
+                    <div id="form-success" class="hidden mt-6 p-4 bg-neon-green bg-opacity-20 border border-neon-green rounded-lg">
+                        <p class="text-neon-green font-semibold">¡Mensaje enviado exitosamente! Te contactaremos pronto.</p>
+                    </div>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <div class="bg-dark-secondary border border-gray-800 rounded-2xl p-8">
+                        <h3 class="text-2xl font-bold mb-6 text-neon-cyan">Conéctate con Nosotros</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <i data-lucide="mail" class="w-5 h-5 text-neon-cyan"></i>
+                                <span class="text-gray-300">const1029@gmail.com</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i data-lucide="phone" class="w-5 h-5 text-neon-green"></i>
+                                <span class="text-gray-300">+1 (775) 351-6028</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-white"></i>
+                                <span class="text-gray-300">Nevada, USA</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i data-lucide="zap" class="w-5 h-5 text-neon-cyan"></i>
+                                <span class="text-gray-300">Siempre Innovando</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-dark-secondary border border-gray-800 rounded-2xl p-8">
+                        <h3 class="text-2xl font-bold mb-6 text-neon-green">Nuestros Valores</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li>• Pensamiento Exponencial</li>
+                            <li>• Inteligencia Colaborativa</li>
+                            <li>• Innovación Ética</li>
+                            <li>• Ciencia Abierta</li>
+                            <li>• Impacto Sostenible</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-12 h-12 bg-dark-secondary border border-gray-800 rounded-lg flex items-center justify-center hover:border-neon-cyan transition-colors duration-300">
+                            <i data-lucide="github" class="w-5 h-5 text-gray-400 hover:text-neon-cyan"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-dark-secondary border border-gray-800 rounded-lg flex items-center justify-center hover:border-neon-cyan transition-colors duration-300">
+                            <i data-lucide="linkedin" class="w-5 h-5 text-gray-400 hover:text-neon-cyan"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-dark-secondary border border-gray-800 rounded-lg flex items-center justify-center hover:border-neon-cyan transition-colors duration-300">
+                            <i data-lucide="twitter" class="w-5 h-5 text-gray-400 hover:text-neon-cyan"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-gray-800 relative z-10">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="flex items-center justify-center space-x-2 mb-4">
+                <div class="w-6 h-6 bg-gradient-to-r from-neon-cyan to-neon-green rounded-lg flex items-center justify-center">
+                    <span class="text-dark-bg font-bold text-xs">SL</span>
+                </div>
+                <span class="text-lg font-bold">Sagar Labs</span>
+            </div>
+            <p class="text-gray-400 text-sm mb-4">© 2025 Sagar Labs. Todos los derechos reservados.</p>
+            <p class="text-gray-500 text-xs">Construido con pensamiento exponencial y potencial ilimitado.</p>
+        </div>
+    </footer>
+    
+    <!-- Chatbot Modal -->
+    <div id="chatbot-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[100] hidden">
+        <div class="bg-dark-secondary border border-gray-800 rounded-2xl shadow-2xl w-full max-w-md mx-4 max-h-[80vh] flex flex-col">
+            <!-- Header -->
+            <div class="flex items-center justify-between p-6 border-b border-gray-800">
+                <div class="flex items-center space-x-3">
+                    <div id="chatbot-avatar" class="w-10 h-10 bg-gradient-to-r from-neon-cyan to-neon-green rounded-full flex items-center justify-center">
+                        <i data-lucide="bot" class="w-5 h-5 text-dark-bg"></i>
+                    </div>
+                    <div>
+                        <h3 id="chatbot-title" class="font-semibold text-white">Sagar Labs AI</h3>
+                        <p class="text-xs text-gray-400">Asistente de Investigación</p>
+                    </div>
+                </div>
+                <button id="close-chatbot" class="text-gray-400 hover:text-white transition-colors duration-300">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <!-- Messages -->
+            <div id="chatbot-messages" class="flex-1 overflow-y-auto p-6 space-y-4 min-h-[300px] max-h-[400px]">
+                <!-- Messages will be added here -->
+            </div>
+            
+            <!-- Input -->
+            <div class="p-6 border-t border-gray-800">
+                <div class="flex items-center space-x-3">
+                    <input type="text" id="chatbot-input" class="flex-1 bg-dark-bg border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-neon-cyan focus:outline-none transition-colors duration-300" placeholder="Pregunta sobre nuestra investigación...">
+                    <button id="send-message" class="bg-gradient-to-r from-neon-cyan to-neon-green text-dark-bg p-2 rounded-lg hover:scale-105 transition-transform duration-300">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                    <button id="voice-btn" class="bg-dark-bg border border-gray-700 text-gray-400 p-2 rounded-lg hover:border-neon-cyan hover:text-neon-cyan transition-colors duration-300">
+                        <i data-lucide="mic" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Floating Chat Button -->
+    <button id="chat-toggle" class="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-r from-neon-cyan to-neon-green rounded-full flex items-center justify-center text-dark-bg shadow-lg hover:scale-110 transition-transform duration-300 z-50 animate-pulse">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+    </button>
+    
+    <!-- Scripts -->
+    <script src="./script.js"></script>
+</body>
+</html>
+
